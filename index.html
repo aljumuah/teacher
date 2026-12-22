@@ -31,6 +31,8 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 .btn.sec{background:var(--card);color:var(--p);border:1.5px solid var(--p)}
 .btn.sm{display:inline-block;width:auto;padding:7px 12px;font-size:13px}
 .btn:disabled{opacity:.5}
+.srt{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;color:var(--mut)}.srt button{padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--mut);font-size:13px}.srt button.on{border-color:var(--p);color:var(--p);font-weight:700}
+.fsr{position:sticky;top:var(--ht,0px);z-index:4;padding:6px 0 10px;background:var(--bg)}.fsr input{width:100%;padding:12px 12px 12px 46px;font-size:16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:inherit}.fsr button{position:absolute;left:4px;top:10px;width:40px;height:40px;border:0;background:none;color:var(--mut);font-size:16px}
 .field{margin-bottom:12px}.field label{display:block;font-size:13px;color:var(--mut);margin-bottom:5px}
 .field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
 .seg{display:flex;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:3px;gap:3px}
@@ -304,8 +306,38 @@ function nav() {
   var items = [['fri', '🕌', 'الجمعة'], ['stu', '👥', 'طلابي'], ['rec', '🎧', 'عن بعد'], ['rep', '📊', 'التقارير'], ['set', '⚙️', 'الإعدادات']];
   n.innerHTML = items.map(function (x) { return '<button class="' + (ST.tab === x[0] ? 'on' : '') + '" onclick="go(\'' + x[0] + '\')"><b>' + x[1] + '</b>' + x[2] + '</button>'; }).join('');
 }
-function go(t) { if (t !== 'fri') ST.fri = 0; ST.tab = t; render(); scrollTo(0, 0); }
+function go(t) { if (t !== ST.tab) ST.fq = ''; if (t !== 'fri') ST.fri = 0; ST.tab = t; render(); scrollTo(0, 0); }
+/** البحث بالاسم: أي جزء من الاسم أو العائلة، بأي ترتيب، ولا يهم أ/ا وة/ه وى/ي والهمزات و«عبد الله/عبدالله» */
+function nrm(t) { return String(t || '').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/[ىئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/ء/g, '').trim(); }
+function nameHit(name, q) {
+  var n = nrm(name), j = n.replace(/\s+/g, ''), k = nrm(q); if (!k) return true;
+  if (j.indexOf(k.replace(/\s+/g, '')) >= 0) return true;
+  return k.split(/\s+/).every(function (w) { return n.indexOf(w) >= 0; });
+}
+/** بحث صفحة الجمعة: يخفي البطاقات غير المطابقة فقط، فلا تتأثر الأرقام ولا الرصد */
+/** ترتيب صفحة الجمعة: حسب الكشف أو أبجدي (يُحفظ لكل جهاز) */
+function friAbc() { try { return localStorage.getItem('tq_abc') === '1'; } catch (e) { return !!ST.abc; } }
+function friSort(v) { ST.abc = v; try { localStorage.setItem('tq_abc', v ? '1' : '0'); } catch (e) { } render(); }
+function friList() {
+  if (!friAbc()) return D.students;
+  var key = function (s) { return nrm(s.name).replace(/\s+/g, ' ').replace(/(^| )عبد ال/g, '$1عبدال'); };
+  return D.students.slice().sort(function (a, b) { return key(a).localeCompare(key(b), 'ar'); });
+}
+function friFind() {
+  var q = ST.fq || '', c = 0, el = document.querySelectorAll('#fl .fs');
+  friList().forEach(function (s, i) { var y = nameHit(s.name, q); if (y) c++; if (el[i]) el[i].style.display = y ? '' : 'none'; });
+  $('#fx').style.display = q ? '' : 'none'; $('#f0').style.display = c ? 'none' : '';
+}
+var topRO = window.ResizeObserver ? new ResizeObserver(function () { topSet(); }) : null;
+function topSet() { var t = document.querySelector('.top'); if (t) document.documentElement.style.setProperty('--ht', (t.offsetHeight - 1) + 'px'); }
+function topH() { topSet(); if (topRO) { topRO.disconnect(); topRO.observe(document.querySelector('.top')); } }
+function friClear() { ST.fq = ''; $('#fq').value = ''; friFind(); $('#fq').focus(); }
 function render() {
+  var a = document.activeElement, fid = a && /^(fq|rq|sq)$/.test(a.id) ? a.id : '', pos = fid ? a.selectionStart : 0;
+  draw_();
+  if (fid && (a = document.getElementById(fid))) { a.focus({ preventScroll: true }); try { a.setSelectionRange(pos, pos); } catch (x) { } }   // التحديث في الخلفية لا يقطع الكتابة
+}
+function draw_() {
   if (!TOKEN) return viewLogin(); if (!D) return;
   if (ST.tab === 'set' && $('#pc')) return updSync();   // لا تُمسح الخانات والمعلم يكتب
   ({ fri: viewFri, stu: viewStu, rec: viewRec, rep: viewRep, set: viewSet })[ST.tab]();
@@ -391,7 +423,7 @@ function weekMem(id, friIso) {   // أوجه حفظها في الأسبوع ال
 /* ================= صفحة الجمعة ================= */
 function viewFri() {
   var frs = fridays(); if (!frs.length) { $('#app').innerHTML = header('الجمعة', '') + '<div class="wrap"><div class="hint">لا توجد جُمع بعد.</div></div>'; return; }
-  var f = frs[ST.fri] || frs[0], iso = f.iso, ed = editable(iso), list = D.students;
+  var f = frs[ST.fri] || frs[0], iso = f.iso, ed = editable(iso), list = friList(), abc = friAbc();
   var present = list.filter(function (s) { return attOf(iso, s.id) === 'حاضر'; }).length;
   var saved = (D.saved || {})[iso];
   var h = header('الجمعة', hij(iso) + (iso === D.today ? ' • جمعة اليوم' : '')) + '<div class="wrap">' +
@@ -400,7 +432,9 @@ function viewFri() {
     (saved ? '<div class="ok">✓ رُصدت هذه الجمعة (' + esc(saved) + '). أي تعديل يُحفظ فورًا.</div>' : '') +
     '<div class="kpis"><div class="kpi"><b>' + list.length + '</b><span>طلابي</span></div><div class="kpi"><b style="color:var(--g)">' + present + '</b><span>حاضر</span></div><div class="kpi"><b>' +
       list.reduce(function (a, s) { return a + weekMem(s.id, iso); }, 0) + '</b><span>وجه هذا الأسبوع</span></div></div>' +
-    '<div class="hint">اضغط «سمّع» وتطلع لك أوجه الطالب. أول ما تؤشر على وجه يصير حاضرًا.</div>';
+    '<div class="hint">اضغط «سمّع» وتطلع لك أوجه الطالب. أول ما تؤشر على وجه يصير حاضرًا.</div>' +
+    '<div class="fsr"><input id="fq" type="text" enterkeyhint="search" autocomplete="off" placeholder="🔍 ابحث باسم الطالب أو العائلة" oninput="ST.fq=this.value;friFind()" value="' + esc(ST.fq || '') + '"><button id="fx" aria-label="مسح البحث" onclick="friClear()">✕</button></div>' +
+    '<div class="srt"><span>الترتيب:</span><button class="' + (abc ? '' : 'on') + '" onclick="friSort(false)">حسب الكشف</button><button class="' + (abc ? 'on' : '') + '" onclick="friSort(true)">أبجدي</button></div><div id="fl">';
   list.forEach(function (s) {
     var a = attOf(iso, s.id), cls = a === 'حاضر' ? 'h' : a === 'مستأذن' ? 'm' : 'a', rw = rmtRows(addDays(iso, -6), iso, s.id).reduce(function (n, r) { return n + (r.t === 'حفظ' ? r.n : 0); }, 0), wk = Math.max(0, weekMem(s.id, iso) - rw), p = planStat(s);
     var where = s.rev ? '<em>مراجعة فقط، لا حفظ عليه</em>' : !SL[s.id] ? '<em>جارٍ تحميل الخطة…</em>' : !p ? '<em>لا توجد خطة في ورقته</em>' :
@@ -411,9 +445,9 @@ function viewFri() {
         (s.rev || !p ? 'البطاقة' : wk ? '✓ ' + nF(wk) : ed && !p.finished ? 'سمّع' : 'الخطة') + '</i></button></div>' +
       '<div class="l3">' + (s.rev ? '' : pctChip(s)) + (rw ? '<span class="chip c-b">🎧 ' + nF(rw) + ' عن بعد</span>' : '') + '<span>المراجعة ' + dots(revWeek(s.id, iso)) + '</span></div></div>';
   });
-  h += (ed ? '<button class="btn" style="margin-top:6px" onclick="saveFri(\'' + iso + '\')">' + (saved ? 'تم الرصد ✓ (رصد مرة أخرى)' : 'إنهاء رصد الجمعة') + '</button>' : '') +
+  h += '</div><div class="hint" id="f0" style="display:none">ما فيه طالب بهذا الاسم في حلقتك.</div>' + (ed ? '<button class="btn" style="margin-top:6px" onclick="saveFri(\'' + iso + '\')">' + (saved ? 'تم الرصد ✓ (رصد مرة أخرى)' : 'إنهاء رصد الجمعة') + '</button>' : '') +
     '<div style="height:8px"></div><button class="btn sec" onclick="requestAdd()">➕ طلب إضافة طالب جديد</button></div>';
-  $('#app').innerHTML = h;
+  $('#app').innerHTML = h; friFind(); topH();
 }
 function cycleAtt(id, iso) {
   var cur = attOf(iso, id), nx = cur === 'حاضر' ? 'مستأذن' : cur === 'مستأذن' ? 'غائب' : 'حاضر';
@@ -468,13 +502,13 @@ function followBox() {
       (abs3.length ? '<div><b>غاب 3 جُمع متتالية:</b> ' + abs3.map(function (s) { return esc(s.name); }).join('، ') + '</div>' : '') + (noRev.length ? '<div><b>لم يراجع الأسبوع الماضي:</b> ' + noRev.map(function (s) { return esc(s.name); }).join('، ') + '</div>' : '') + '</details>' : '');
 }
 function viewStu() {
-  var h = header('طلابي', D.students.length + ' طالبًا') + '<div class="wrap">' + followBox() + '<div class="field"><input placeholder="ابحث بالاسم" oninput="ST.q=this.value;viewStuList()" value="' + esc(ST.q || '') + '"></div><div id="sl"></div>' +
+  var h = header('طلابي', D.students.length + ' طالبًا') + '<div class="wrap">' + followBox() + '<div class="field"><input id="sq" placeholder="ابحث بالاسم" oninput="ST.q=this.value;viewStuList()" value="' + esc(ST.q || '') + '"></div><div id="sl"></div>' +
     '<button class="btn sec" onclick="requestAdd()">➕ طلب إضافة طالب جديد</button></div>';
   $('#app').innerHTML = h; viewStuList();
 }
 function viewStuList() {
   var q = (ST.q || '').trim(), lt = {}; lateList().forEach(function (x) { lt[x.s.id] = 1; });
-  $('#sl').innerHTML = D.students.filter(function (s) { return !q || s.name.indexOf(q) >= 0; }).map(function (s) {
+  $('#sl').innerHTML = D.students.filter(function (s) { return nameHit(s.name, q); }).map(function (s) {
     var p = planStat(s);
     return '<div class="stu" onclick="openStu(' + s.id + ')"><div class="nm"><b>' + esc(s.no ? s.no + ' • ' : '') + esc(s.name) + '</b><span>' + esc(s.plan || s.path) + (p ? ' • وصل ' + (p.last ? esc(p.last.label) : 'لم يبدأ') : '') + '</span>' + (lt[s.id] ? ' <span class="chip c-r" style="margin-inline-start:6px">متأخر</span>' : '') +
       (p ? '<div class="bar" style="margin-top:6px"><i style="width:' + p.pct + '%"></i></div>' : '') + '</div>' + pctChip(s) + '</div>';
@@ -699,7 +733,7 @@ function viewRec() {
 }
 function viewRecList() {
   var q = (ST.rcq || '').trim(), mo = monthOf(D.today);
-  $('#rcl').innerHTML = D.students.filter(function (s) { return !q || s.name.indexOf(q) >= 0; }).map(function (s) {
+  $('#rcl').innerHTML = D.students.filter(function (s) { return nameHit(s.name, q); }).map(function (s) {
     var p = s.rev ? null : planStat(s), t = rmtSum(rmtRows(D.today, D.today, s.id)), mn = mo ? rmtSum(rmtRows(mo.start, D.today, s.id)).n : 0;
     return '<div class="fs"><div class="l1"><b>' + esc(s.name) + '</b>' + (t.n ? '<span class="chip c-g">✓ اليوم</span>' : '') + '</div><div class="l2">' +
       (p ? '<button class="pbtn" onclick="openPlan(' + s.id + ')"><span><em>وصل:</em> <strong>' + (p.last ? esc(p.last.label) : 'لم يبدأ') + '</strong><br>' + (p.finished ? '<strong style="color:var(--g)">🎉 أنهى خطته</strong>' : '<em>الجاي:</em> <strong>' + esc(lbl(p.next)) + '</strong>') + '</span><i class="' + (p.finished ? '' : t.h ? 'dn' : 'go') + '">' + (t.h ? '✓ ' + nF(t.h) : p.finished ? 'الخطة' : 'سمّع') + '</i></button>' :
