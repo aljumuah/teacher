@@ -854,6 +854,14 @@ function closeSheet() { $('#sheet').classList.remove('on'); $('#sheetbg').classL
 /* ================= البداية: تفتح فورًا من آخر نسخة على الجهاز، ثم تتحدّث ================= */
 if (!TOKEN) viewLogin(); else { freshDay(); if (D) render(); if (Q.items.length) { ST.reAfter = true; flush(); if (!D || !navigator.onLine) reload(!D); } else reload(!D); }
 </script>
-<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () { });</script>
+<script>if ('serviceWorker' in navigator) (function () {
+  var had = !!navigator.serviceWorker.controller, neu = false;
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) {
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) r.update().catch(function () { }); });
+  }).catch(function () { });
+  function busy() { var a = document.activeElement; return (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) || !!document.querySelector('#sheet.on,#plan.on'); }
+  function tryIt() { if (!neu) return; if (busy()) return setTimeout(tryIt, 4000); neu = false; location.reload(); }   // نسخة جديدة: تُفتح لحالها، ولا تقطع المعلم وهو يسجل
+  navigator.serviceWorker.addEventListener('controllerchange', function () { if (had) { neu = true; tryIt(); } had = true; });
+})();</script>
 </body>
 </html>
