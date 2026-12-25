@@ -1,6 +1,6 @@
 /* يحفظ صفحة الموقع والخطوط وصفحات المصحف في الجوال ليفتح بدون إنترنت.
    لا يحفظ بيانات الطلاب، ولا يتدخل في الإرسال إلى الخادم. */
-const SHELL = 'tq-shell-433b54e6', EXT = 'tq-ext-1';
+const SHELL = 'tq-shell-8ff88cd2', EXT = 'tq-ext-1';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 const OLD = ['tq-shell-c4b0fc11', 'tq-shell-cbd8ef39'];   // نسختان بلا تحديث تلقائي: تُعاد صفحتهما مرة واحدة
 const H2C = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';

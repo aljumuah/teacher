@@ -143,6 +143,8 @@ details.more{background:var(--card);border:1px solid var(--line);border-radius:1
 .rph img{height:32px}.rph b{display:block;font-size:17px}.rph span{font-size:12px;opacity:.9}
 tr.sum td{background:var(--tint);font-weight:700;color:var(--n)}
 #repbox{padding:2px;color:var(--ink)}body.dark #repbox{padding:10px;border-radius:14px;background:var(--bg);color-scheme:light}
+.fbar{position:fixed;left:0;right:0;bottom:var(--nh,68px);z-index:5;background:var(--card);border-top:1px solid var(--line);padding:8px 14px}.fbar div{display:flex;gap:8px;max-width:732px;margin:0 auto}.fbar button{flex:1;height:46px;border-radius:12px;font-weight:700;font-size:14px;border:1.5px solid var(--p);background:var(--card);color:var(--p);cursor:pointer}.fbar button.m{background:var(--pb);color:#fff;border-color:var(--pb)}.fbar button.on{background:var(--tint)}.fbar button:disabled{border-color:var(--line);color:var(--g);cursor:default}
+body.hasf .wrap{padding-bottom:164px}body.hasf .toast{bottom:148px}body.hasf:has(#fq:focus) .fbar{display:none}
 </style>
 </head>
 <body>
@@ -306,7 +308,7 @@ function nav() {
   var items = [['fri', '🕌', 'الجمعة'], ['stu', '👥', 'طلابي'], ['rec', '🎧', 'عن بعد'], ['rep', '📊', 'التقارير'], ['set', '⚙️', 'الإعدادات']];
   n.innerHTML = items.map(function (x) { return '<button class="' + (ST.tab === x[0] ? 'on' : '') + '" onclick="go(\'' + x[0] + '\')"><b>' + x[1] + '</b>' + x[2] + '</button>'; }).join('');
 }
-function go(t) { if (t !== ST.tab) ST.fq = ''; if (t !== 'fri') ST.fri = 0; ST.tab = t; render(); scrollTo(0, 0); }
+function go(t) { if (t !== ST.tab) ST.fq = ''; if (t !== 'fri') { ST.fri = 0; ST.left = null; } ST.tab = t; render(); scrollTo(0, 0); }
 /** البحث بالاسم: أي جزء من الاسم أو العائلة، بأي ترتيب، ولا يهم أ/ا وة/ه وى/ي والهمزات و«عبد الله/عبدالله» */
 function nrm(t) { return String(t || '').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/[ىئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/ء/g, '').trim(); }
 function nameHit(name, q) {
@@ -323,9 +325,13 @@ function friList() {
   var key = function (s) { return nrm(s.name).replace(/\s+/g, ' ').replace(/(^| )عبد ال/g, '$1عبدال'); };
   return D.students.slice().sort(function (a, b) { return key(a).localeCompare(key(b), 'ar'); });
 }
+/** الباقي: من لم يُسجَّل له حضور ولا غياب ولا تسميع في هذه الجمعة. القائمة تثبت وقت الضغط، فلا يختفي الطالب أثناء تغيير حضوره */
+function friLeft(iso) { return D.students.filter(function (s) { return !s.rev && !attOf(iso, s.id); }); }
+function friRest(iso) { ST.left = ST.left ? null : friLeft(iso).map(function (s) { return s.id; }); ST.fq = ''; render(); scrollTo(0, 0); }
+function friShown() { return ST.left ? friList().filter(function (s) { return ST.left.indexOf(s.id) >= 0; }) : friList(); }
 function friFind() {
   var q = ST.fq || '', c = 0, el = document.querySelectorAll('#fl .fs');
-  friList().forEach(function (s, i) { var y = nameHit(s.name, q); if (y) c++; if (el[i]) el[i].style.display = y ? '' : 'none'; });
+  friShown().forEach(function (s, i) { var y = nameHit(s.name, q); if (y) c++; if (el[i]) el[i].style.display = y ? '' : 'none'; });
   $('#fx').style.display = q ? '' : 'none'; $('#f0').style.display = c ? 'none' : '';
 }
 var topRO = window.ResizeObserver ? new ResizeObserver(function () { topSet(); }) : null;
@@ -342,6 +348,7 @@ function draw_() {
   if (ST.tab === 'set' && $('#pc')) return updSync();   // لا تُمسح الخانات والمعلم يكتب
   ({ fri: viewFri, stu: viewStu, rec: viewRec, rep: viewRep, set: viewSet })[ST.tab]();
   nav(); updSync();
+  document.body.classList.toggle('hasf', !!$('.fbar')); document.documentElement.style.setProperty('--nh', $('.nav').offsetHeight + 'px');
 }
 
 /* ================= حسابات ================= */
@@ -423,7 +430,8 @@ function weekMem(id, friIso) {   // أوجه حفظها في الأسبوع ال
 /* ================= صفحة الجمعة ================= */
 function viewFri() {
   var frs = fridays(); if (!frs.length) { $('#app').innerHTML = header('الجمعة', '') + '<div class="wrap"><div class="hint">لا توجد جُمع بعد.</div></div>'; return; }
-  var f = frs[ST.fri] || frs[0], iso = f.iso, ed = editable(iso), list = friList(), abc = friAbc();
+  var f = frs[ST.fri] || frs[0], iso = f.iso, ed = editable(iso), list = friList(), abc = friAbc(), left = friLeft(iso).length;
+  if (ST.leftI !== iso) { ST.left = null; ST.leftI = iso; }
   var present = list.filter(function (s) { return attOf(iso, s.id) === 'حاضر'; }).length;
   var saved = (D.saved || {})[iso];
   var h = header('الجمعة', hij(iso) + (iso === D.today ? ' • جمعة اليوم' : '')) + '<div class="wrap">' +
@@ -435,7 +443,7 @@ function viewFri() {
     '<div class="hint">اضغط «سمّع» وتطلع لك أوجه الطالب. أول ما تؤشر على وجه يصير حاضرًا.</div>' +
     '<div class="fsr"><input id="fq" type="text" enterkeyhint="search" autocomplete="off" placeholder="🔍 ابحث باسم الطالب أو العائلة" oninput="ST.fq=this.value;friFind()" value="' + esc(ST.fq || '') + '"><button id="fx" aria-label="مسح البحث" onclick="friClear()">✕</button></div>' +
     '<div class="srt"><span>الترتيب:</span><button class="' + (abc ? '' : 'on') + '" onclick="friSort(false)">حسب الكشف</button><button class="' + (abc ? 'on' : '') + '" onclick="friSort(true)">أبجدي</button></div><div id="fl">';
-  list.forEach(function (s) {
+  friShown().forEach(function (s) {
     var a = attOf(iso, s.id), cls = a === 'حاضر' ? 'h' : a === 'مستأذن' ? 'm' : 'a', rw = rmtRows(addDays(iso, -6), iso, s.id).reduce(function (n, r) { return n + (r.t === 'حفظ' ? r.n : 0); }, 0), wk = Math.max(0, weekMem(s.id, iso) - rw), p = planStat(s);
     var where = s.rev ? '<em>مراجعة فقط، لا حفظ عليه</em>' : !SL[s.id] ? '<em>جارٍ تحميل الخطة…</em>' : !p ? '<em>لا توجد خطة في ورقته</em>' :
       '<em>وصل:</em> <strong>' + (p.last ? esc(p.last.label) : 'لم يبدأ') + '</strong><br>' + (p.finished ? '<strong style="color:var(--g)">🎉 أنهى خطته</strong>' : '<em>الجاي:</em> <strong>' + esc(lbl(p.next)) + '</strong>');
@@ -445,15 +453,27 @@ function viewFri() {
         (s.rev || !p ? 'البطاقة' : wk ? '✓ ' + nF(wk) : ed && !p.finished ? 'سمّع' : 'الخطة') + '</i></button></div>' +
       '<div class="l3">' + (s.rev ? '' : pctChip(s)) + (rw ? '<span class="chip c-b">🎧 ' + nF(rw) + ' عن بعد</span>' : '') + '<span>المراجعة ' + dots(revWeek(s.id, iso)) + '</span></div></div>';
   });
-  h += '</div><div class="hint" id="f0" style="display:none">ما فيه طالب بهذا الاسم في حلقتك.</div>' + (ed ? '<button class="btn" style="margin-top:6px" onclick="saveFri(\'' + iso + '\')">' + (saved ? 'تم الرصد ✓ (رصد مرة أخرى)' : 'إنهاء رصد الجمعة') + '</button>' : '') +
+  h += '</div><div class="hint" id="f0" style="display:none">ما فيه طالب بهذا الاسم في حلقتك.</div>' + (ed ? '<div class="fbar"><div><button id="bl" class="' + (ST.left ? 'on' : '') + '"' + (left || ST.left ? '' : ' disabled') + ' onclick="friRest(\'' + iso + '\')">' + (ST.left ? 'عرض الكل' + (left ? ' • باقي ' + left : ' ✓') : left ? 'الباقي (' + left + ')' : '✓ ما بقي أحد') + '</button><button id="bs" class="m" onclick="saveFri(\'' + iso + '\')">' + (saved ? 'رُصدت ✓ (رصد ثانية)' : 'إنهاء رصد الجمعة') + '</button></div></div>' : '') +
     '<div style="height:8px"></div><button class="btn sec" onclick="requestAdd()">➕ طلب إضافة طالب جديد</button></div>';
   $('#app').innerHTML = h; friFind(); topH();
 }
 function cycleAtt(id, iso) {
   var cur = attOf(iso, id), nx = cur === 'حاضر' ? 'مستأذن' : cur === 'مستأذن' ? 'غائب' : 'حاضر';
+  if (cur === 'حاضر') { var n = friMem(id, iso); if (n) return askAtt(id, iso, n); }
+  setAttTo(id, iso, nx);
+}
+/** أوجه سمّعها حضوريًا في هذه الجمعة نفسها */
+function friMem(id, iso) { return Math.max(0, ((SL[id] || {}).slots || []).reduce(function (k, x) { return k + (x.done && x.date === iso ? x.faces.length : 0); }, 0) - rmtSum(rmtRows(iso, iso, id)).h); }
+/** سمّع في هذه الجمعة: لا يتغيّر حضوره بضغطة غلط، يُسأل المعلم أولًا */
+function askAtt(id, iso, n) {
+  var b = function (v) { return '<button class="btn sec" style="flex:1;width:auto" onclick="closeSheet();setAttTo(' + id + ',\'' + iso + '\',\'' + v + '\')">' + v + '</button>'; };
+  openSheet('<h3 style="margin:0">' + esc(stu(id).name) + '</h3><div class="hint" style="font-size:15px">سمّع ' + nF(n) + ' في هذه الجمعة. تغيّر حضوره؟</div><button class="btn" onclick="closeSheet()">يبقى حاضرًا</button><div class="row2" style="margin-top:8px">' + b('مستأذن') + b('غائب') + '</div>'); $('#toast').classList.remove('on');
+}
+function setAttTo(id, iso, nx) {
   setLocalAtt(iso, id, nx); enqueue('setAtt', { id: id, iso: iso, v: nx }); render();
 }
 function saveFri(iso) {
+  ST.left = null;
   applyItem('saveFri', { iso: iso }); D.saved[iso] = 'الآن'; ls('tq_D', D);
   enqueue('saveFri', { iso: iso }); toast('تم رصد الجمعة ✓'); render();
 }
