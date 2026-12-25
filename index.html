@@ -21,9 +21,9 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 .top img{height:34px}
 .top h1{margin:8px 0 0;font-size:20px}
 .top .sub{opacity:.85;font-size:13px;margin-top:2px}
-.who{font-size:12px;text-align:left;opacity:.9}
-.who a{color:var(--sky);cursor:pointer}
-#sync{font-size:11px;cursor:pointer}
+.who{font-size:13px;line-height:1.5;text-align:left;opacity:.9}
+.who a{display:inline-flex;align-items:center;height:40px;padding:0 14px;margin-inline-start:6px;border-radius:10px;background:rgba(255,255,255,.16);color:#fff;font-size:14px;cursor:pointer}.who{display:flex;align-items:center}
+#sync{font-size:12.5px;cursor:pointer}
 .wrap{padding:14px 14px 96px;max-width:760px;margin:0 auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
 .hint{color:var(--mut);font-size:13px;margin:6px 0 10px;line-height:1.7}
@@ -40,26 +40,26 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 .seg button.on{background:var(--pb);color:#fff;font-weight:600}
 .fri{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;scrollbar-width:none}
 .fri button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;cursor:pointer;text-align:center;line-height:1.3}
-.fri button small{display:block;color:var(--mut);font-size:11px}
+.fri button small{display:block;color:var(--mut);font-size:12.5px}
 .fri button.on{border-color:var(--p);background:var(--tint);font-weight:600}
 .stu{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
 .stu .nm{flex:1;min-width:0;cursor:pointer}
 .stu .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stu .nm span{font-size:12px;color:var(--mut)}
+.stu .nm span{font-size:13px;color:var(--mut)}
 .att{border:0;border-radius:10px;padding:9px 10px;min-width:78px;font-weight:600;cursor:pointer}
 .att.h{background:var(--gb);color:var(--g)}.att.a{background:var(--gray);color:var(--mut)}.att.m{background:var(--yb);color:var(--y)}
 .att.x{background:var(--rb);color:var(--r)}
-.chip{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
-.c-g{background:var(--gb);color:var(--g)}.c-y{background:var(--yb);color:var(--y)}.c-r{background:var(--rb);color:var(--r)}.c-b{background:var(--tint);color:var(--p)}.c-o{background:var(--ob);color:var(--o)}
+.chip{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12.5px;font-weight:600}
+.c-g{background:var(--gb);color:var(--g)}.c-y{background:var(--yb);color:var(--y)}.c-r{background:var(--rb);color:var(--r)}.c-b{background:var(--tint);color:var(--p)}.c-n{background:var(--gray);color:var(--ink)}.c-o{background:var(--ob);color:var(--o)}
 .dots{display:inline-flex;gap:2px;vertical-align:middle;margin-inline-start:4px}
 .dots i{width:7px;height:7px;border-radius:50%;background:var(--gray);display:inline-block}.dots i.on{background:var(--g)}
 .alert{background:var(--rb);color:var(--r);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:10px;line-height:1.8}
 .ok{background:var(--gb);color:var(--g);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:10px}
 .lockb{background:var(--yb);color:var(--y);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:10px}
 .kpis{display:flex;gap:8px;margin-bottom:10px}.kpi{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
-.kpi b{display:block;font-size:22px;color:var(--n)}.kpi span{font-size:12px;color:var(--mut)}
+.kpi b{display:block;font-size:22px;color:var(--n)}.kpi span{font-size:13px;color:var(--mut)}
 .nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
-.nav button{flex:1;border:0;background:none;padding:8px 2px 9px;font-size:12px;color:var(--mut);cursor:pointer}
+.nav button{flex:1;border:0;background:none;padding:8px 2px 9px;font-size:13px;color:var(--mut);cursor:pointer}
 .nav button b{display:block;font-size:20px}.nav button.on{color:var(--p);font-weight:700}
 .nav i{font-style:normal;background:var(--rs);color:#fff;border-radius:10px;padding:0 6px;font-size:10px;margin-inline-start:3px}
 .sheet-bg{position:fixed;inset:0;background:rgba(0,30,51,.5);z-index:20;display:none}
@@ -69,7 +69,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 .grip{width:44px;height:5px;background:#C9CED3;border-radius:3px;margin:2px auto 10px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;margin:8px 0 12px}
 .tile{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:8px 2px;text-align:center;cursor:pointer;font-size:13px;line-height:1.25}
-.tile small{display:block;font-size:10px;color:var(--mut)}
+.tile small{display:block;font-size:12px;color:var(--mut)}
 .tile.done{background:var(--gb);border-color:#9fd0b2;color:var(--g)}
 .tile.test{background:var(--ob);border-color:#f0c29e;color:var(--o);grid-column:span 2}
 .tile.test.done{background:var(--gb);color:var(--g)}
@@ -77,7 +77,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:13px}
 th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}th{background:var(--tint);color:var(--n)}
 td:first-child,th:first-child{text-align:right}
-.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#0A3A55;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;opacity:0;transition:.25s;pointer-events:none;max-width:90vw}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#0A3A55;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;width:max-content;text-align:center}
 .toast.on{opacity:1}
 .login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:var(--grad)}
 .login img{height:70px;margin-bottom:16px}
@@ -100,7 +100,7 @@ td:first-child,th:first-child{text-align:right}
 .pbtn{flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-align:right;background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--ink);line-height:1.55;font-size:13px}
 .pbtn span{flex:1;min-width:0}.pbtn em{font-style:normal;color:var(--mut)}.pbtn strong{color:var(--n)}
 .pbtn>i{font-style:normal;color:var(--p);font-weight:700;white-space:nowrap}.pbtn>i.go,.pbtn>i.dn{padding:9px 16px;border-radius:10px;font-size:14px}.pbtn>i.go{background:var(--pb);color:#fff}.pbtn>i.dn{background:var(--gb);color:var(--g);padding:9px 11px}
-.fs .l3{margin-top:7px;font-size:12px;color:var(--mut);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fs .l3{margin-top:7px;font-size:13px;color:var(--mut);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .lateb{background:var(--rb);border:1px solid var(--rl);border-radius:14px;padding:10px 12px;margin-bottom:10px}
 .lateb>b{color:var(--r)}
 .lateb .li{display:flex;align-items:center;gap:8px;border-top:1px solid var(--rl);padding:8px 0 0;margin-top:8px;font-size:13px}
@@ -121,7 +121,7 @@ details.more{background:var(--card);border:1px solid var(--line);border-radius:1
 .jz summary::after{content:'▾';color:var(--mut);transition:transform .15s}.jz[open] summary::after{transform:rotate(180deg)}
 .fcs{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:2px 12px 13px}
 .fc{height:58px;min-width:0;border:1.5px solid var(--line);background:var(--bg);border-radius:13px;padding:2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3}
-.fc b{font-size:18px;font-weight:600}.fc b.w{font-size:12px}.fc small{font-size:10px;color:var(--mut);white-space:nowrap}
+.fc b{font-size:18px;font-weight:600}.fc b.w{font-size:12px}.fc small{font-size:12px;color:var(--mut);white-space:nowrap}
 .fc.nx{background:var(--yb);border-color:#D9A92B}.fc.nx b,.fc.nx small{color:var(--y)}
 .fc.ok{margin:0;background:var(--gb);border-color:transparent}.fc.ok b,.fc.ok small{color:var(--g)}.fc.now{border-color:var(--g)}
 .fc.t{grid-column:1/-1;height:auto;padding:9px;flex-direction:row;gap:8px;background:var(--ob);border-color:transparent}.fc.t b{font-size:14px}.fc.t b,.fc.t small{color:var(--o)}.fc.t small{font-size:12px}
@@ -298,8 +298,8 @@ function reload(first) {
   }, function (e) { if (first || !D) { if (!e.auth) $('#app').innerHTML = '<div class="wrap"><div class="alert">' + esc(e.message) + '</div><button class="btn" onclick="reload(true)">إعادة المحاولة</button></div>'; } });
 }
 function header(t, sub) {
-  return '<div class="top"><div class="row"><img src="' + LOGO_W + '" alt="" onerror="this.style.display=\'none\'"><div class="who">' + esc(D.me.user) + ' • ' + esc(D.me.halqaName) +
-    ' • <a onclick="askOut()">خروج</a><br><span id="sync" onclick="showBad()"></span></div></div><h1>' + t + '</h1><div class="sub">' + (sub || '') + '</div></div>';
+  return '<div class="top"><div class="row"><img src="' + LOGO_W + '" alt="" onerror="this.style.display=\'none\'"><div class="who"><div>' + esc(D.me.user) + ' • ' + esc(D.me.halqaName) +
+    '<br><span id="sync" onclick="showBad()"></span></div><a role="button" onclick="askOut()">خروج</a></div></div><h1>' + t + '</h1><div class="sub">' + (sub || '') + '</div></div>';
 }
 function nav() {
   var n = document.querySelector('.nav'); if (!n) { n = document.createElement('div'); n.className = 'nav'; document.body.appendChild(n); }
@@ -388,7 +388,7 @@ function lbl(list) {   // «53 – 55» للمتصل، وإلا مفصولة ب�
   if (num && a.length > 1 && a.every(function (x, i) { return !i || Math.abs(x - a[i - 1]) === 1; })) return a[0] + ' إلى ' + a[a.length - 1];
   return a.slice(0, 4).map(function (x) { return x.replace(/\s*,\s*/g, '،'); }).join(' • ') + (a.length > 4 ? ' …' : '');
 }
-function pctChip(s) { var p = planStat(s); if (!p) return ''; var c = p.pct >= 80 ? 'c-g' : p.pct >= 40 ? 'c-b' : 'c-y'; return '<span class="chip ' + c + '">' + (p.finished ? '🎉 أنهى خطته' : p.pct + '٪ من خطته') + '</span>'; }
+function pctChip(s) { var p = planStat(s); if (!p) return ''; var c = p.pct >= 80 ? 'c-g' : p.pct >= 40 ? 'c-b' : 'c-n'; return '<span class="chip ' + c + '">' + (p.finished ? '🎉 أنهى خطته' : p.pct + '٪ من خطته') + '</span>'; }
 
 /* المتأخر: جمعتان متتاليتان مرصودتان في الحلقة بلا تسميع. لا تُحسب الجُمع غير المرصودة، ولا ما قبل انضمامه، ولا «مراجعة فقط»، ولا من أنهى خطته */
 function isRec(iso) { return !!(D.saved || {})[iso] || (iso < D.today && Object.keys((D.att || {})[iso] || {}).some(function (k) { return D.att[iso][k]; })); }
@@ -524,11 +524,11 @@ function openStu(id) {
     var ps = planStat(s), lt = lateOf(s, D.today); if (ps) { c.pct = ps.pct; c.done = ps.done; c.faces = ps.faces; c.last = ps.last ? ps.last.label : ''; c.lastDate = ps.last ? ps.last.date : ''; c.weeksLeft = c.weekly ? Math.ceil((ps.faces - ps.done) / c.weekly) : null; }
     var h = '<h3 style="margin:0">' + esc(c.name) + '</h3><div class="hint">رقم ' + esc(c.no || '—') + ' • ' + esc(c.path) + (c.join ? ' • دخل البرنامج ' + esc(c.join) : '') + '</div>' +
       (lt ? '<div class="alert">⚠️ متأخر: ' + nJ(lt.n) + ' متتالية بلا تسميع (' + lt.why + ')</div>' : '') +
-      '<div class="row2" style="margin-bottom:10px">' + (c.phone ? '<a class="btn sm" href="tel:+' + phoneIntl(c.phone) + '">📞 اتصال</a>' +
+      '<div class="row2" style="margin-bottom:10px">' + (c.phone ? '<a class="btn sm" style="text-decoration:none" href="tel:+' + phoneIntl(c.phone) + '">📞 اتصال</a>' +
         '<a class="wa" target="_blank" href="' + waLink(c.phone, msg + 'افتقدناك يوم الجمعة في الحلقة، نسأل الله أن تكون بخير، وننتظرك الجمعة القادمة بإذن الله.') + '">واتساب: غياب</a>' +
         '<a class="wa" target="_blank" href="' + waLink(c.phone, msg + 'بارك الله فيك على حفظك وتميّزك هذا الأسبوع، زادك الله من فضله.') + '">واتساب: تهنئة</a>' : '<span class="hint">لا يوجد جوال</span>') + '</div>' +
       '<div class="kpis"><div class="kpi"><b>' + (c.pct == null ? '—' : c.pct + '٪') + '</b><span>من خطته</span></div><div class="kpi"><b>' + c.done + '/' + c.faces + '</b><span>وجه</span></div><div class="kpi"><b>' + (c.weeksLeft == null ? '—' : c.weeksLeft) + '</b><span>أسبوع متبقٍ</span></div></div>' +
-      '<div class="card"><b>الخطة:</b> ' + esc(c.plan) + ' • ' + c.weekly + ' أوجه أسبوعيًا • مراجعة يومية ' + (c.daily || '—') + ' وجه<br><b>آخر وجه:</b> ' + esc(c.last || '—') + (c.lastDate ? ' (' + hij(c.lastDate) + ')' : '') +
+      '<div class="card"><b>الخطة:</b> ' + esc(c.plan) + ' • ' + esc(nW(c.weekly)) + ' أسبوعيًا • مراجعة يومية ' + esc(nW(c.daily)) + '<br><b>آخر وجه:</b> ' + esc(c.last || '—') + (c.lastDate ? ' (' + hij(c.lastDate) + ')' : '') +
         '<div style="margin-top:8px"><button class="btn sm" onclick="openPlan(' + id + ')">📖 فتح الخطة</button></div></div>' +
       '<div class="card"><b>المراجعة</b> (من القروب): هذا الشهر ' + revM + ' يومًا' + (lastFri ? '<br>هذا الأسبوع ' + dots(revWeek(id, lastFri.iso)) : '') + '</div>' +
       '<div class="card"><b>آخر الجُمع:</b> ' + (c.att.length ? c.att.slice().reverse().map(function (a) { return '<span class="chip ' + (a[1] === 'حاضر' ? 'c-g' : a[1] === 'مستأذن' ? 'c-y' : 'c-r') + '">' + hij(a[0]) + ' ' + esc(a[1]) + '</span>'; }).join(' ') : '—') + '</div>' +
@@ -615,7 +615,7 @@ function drawPlan(id) {
   if (!st) { box.innerHTML = '<div class="pc" style="height:auto"><div class="ph"><div class="r1"><b>' + esc(s.name) + '</b><button onclick="closePlan()" aria-label="إغلاق">✕</button></div></div><div class="hint" style="padding:10px 16px">لا توجد خطة لهذا الطالب.</div></div>'; return; }
   var left = st.faces - st.done, wk = +s.weekly > 0 ? Math.ceil(left / +s.weekly) : null, end = wk && left ? hij(addDays(fridays()[0].iso, 7 * wk)) : '', here = st.next[0] || st.last, now = planNow(s, st, iso), O = ST.pOpen = ST.pOpen || {}, n = 0;
   var h = '<div class="pc" role="dialog" aria-modal="true"><div class="ph"><div class="r1"><b>' + esc(s.name) + '</b><button onclick="openStu(' + id + ')">بطاقته</button><button onclick="closePlan()" aria-label="إغلاق">✕</button></div>' +
-    '<div class="r2">' + (ST.tab === 'rec' ? '<span class="chip c-b">🎧 عن بعد</span> ' : attOf(iso, id) === 'حاضر' ? '<span class="chip c-g">✓ حاضر</span> ' : '') + esc(s.plan || 'الخطة') + ' • أنجز ' + st.done + ' من ' + st.faces + '<br>' + (left ? (s.weekly ? 'مقداره ' + s.weekly + ' أسبوعيًا' : '') + (end ? ' • ينتهي تقريبًا ' + end : '') : '🎉 أنهى خطته') + '</div><div class="pg"><i style="width:' + st.pct + '%"></i></div></div>' +
+    '<div class="r2">' + (ST.tab === 'rec' ? '<span class="chip c-b">🎧 عن بعد</span> ' : attOf(iso, id) === 'حاضر' ? '<span class="chip c-g">✓ حاضر</span> ' : '') + esc(s.plan || 'الخطة') + ' • أنجز ' + st.done + ' من ' + st.faces + '<br>' + (left ? (s.weekly ? 'مقداره ' + esc(nW(s.weekly)) + ' أسبوعيًا' : '') + (end ? ' • ينتهي تقريبًا ' + end : '') : '🎉 أنهى خطته') + '</div><div class="pg"><i style="width:' + st.pct + '%"></i></div></div>' +
     '<div class="xw">';
   var tile = function (x) {
     var T = x.kind === 'اختبار', nx = now.req.indexOf(x) >= 0, ex = !nx && now.next.indexOf(x) >= 0, rd = T && canTest(p, x), L = x.label.replace(/\s*,\s*/g, '، ');
@@ -670,7 +670,7 @@ function tapSlot(id, o) {
 function sendTick(id, o, on, iso) { var a = { id: id, o: o, on: on, iso: iso }; if (on && ST.tab === 'rec') a.rmt = 1; applyItem('tick', a); ls('tq_D', D); enqueue('tick', a); }
 function doneToast(id) { var st = planStat(stu(id)); if (st && st.finished) toast('🎉 أنهى خطته، ويصل المشرفين بريد ليختبروه'); }
 function untick(id, o) { ST.undo = null; sendTick(id, o, false, planIso()); toast('أُزيلت ✓'); drawPlan(id); }
-function tickNext(id) { var iso = planIso(), st = planStat(stu(id)); if (!st || !editable(iso)) return; var nx = planNow(stu(id), st, iso).req; if (!nx.length) return; nx.forEach(function (x) { sendTick(id, x.o, true, iso); }); toast('سُجّل تسميع ' + nx.length + ' خانة بتاريخ ' + hij(iso) + ' ✓'); drawPlan(id); doneToast(id); }
+function tickNext(id) { var iso = planIso(), st = planStat(stu(id)); if (!st || !editable(iso)) return; var nx = planNow(stu(id), st, iso).req; if (!nx.length) return; nx.forEach(function (x) { sendTick(id, x.o, true, iso); }); toast('سُجّل ' + nF(nx.reduce(function (n, x) { return n + (x.faces.length || 1); }, 0)) + ' بتاريخ ' + hij(iso) + ' ✓'); drawPlan(id); doneToast(id); }
 function readyFor(p, t) {   // أوجه ما قبل خانة الاختبار (حتى الاختبار السابق) كلها منجزة
   var i = p.slots.indexOf(t), any = false;
   for (var k = i - 1; k >= 0; k--) { var x = p.slots[k]; if (x.kind === 'اختبار') break; if (!x.done) return false; any = true; }
@@ -721,6 +721,7 @@ function saveTest() {
 /* ================= التسميع عن بعد: صفحة وتقرير خاصان =================
  * الحفظ يؤشر الخطة ويدخل في مجموع الشهر، ولا يُحسب حضورًا. والمراجعة تُسجَّل هنا فقط */
 function nF(n) { return n === 1 ? 'وجه' : n === 2 ? 'وجهان' : n + (n % 100 >= 3 && n % 100 <= 10 ? ' أوجه' : ' وجهًا'); }
+function nW(n) { return +n > 0 && +n % 1 === 0 ? nF(+n) : (n || '—') + (n ? ' وجه' : ''); }   // المقدار كما هو في الكشف: رقم أو نص
 function nT(n) { return n === 1 ? 'مرة' : n === 2 ? 'مرتان' : n + (n <= 10 ? ' مرات' : ' مرة'); }
 function rmtRows(a, b, id) { return (D.rmt || []).filter(function (r) { return r.d >= a && r.d <= b && (!id || r.id === id); }); }
 function rmtSum(l) { var d = {}, o = { h: 0, r: 0, n: 0, last: '' }; l.forEach(function (r) { o[r.t === 'حفظ' ? 'h' : 'r'] += r.n; d[r.id + r.d] = 1; if (r.d > o.last) o.last = r.d; }); o.n = Object.keys(d).length; return o; }
@@ -850,6 +851,24 @@ function changePw() {
 }
 function openSheet(h) { $('#sheet').innerHTML = '<div class="grip"></div>' + h; $('#sheet').classList.add('on'); $('#sheetbg').classList.add('on'); }
 function closeSheet() { $('#sheet').classList.remove('on'); $('#sheetbg').classList.remove('on'); }
+
+/* ================= زر الرجوع في الجوال: يقفل البطاقة المفتوحة فقط ================= */
+/* كل بطاقة مفتوحة لها خطوة في سجل المتصفح: الرجوع يقفل الأعلى، والإغلاق بالزر يزيل خطوته */
+var HB = { n: (history.state && history.state.tq) || 0, wait: false };
+function layers() { return ($('#plan').classList.contains('on') ? 1 : 0) + ($('#sheet').classList.contains('on') ? 1 : 0); }
+function backSync() {
+  if (HB.wait) return; var k = layers();
+  while (HB.n < k) history.pushState({ tq: ++HB.n }, '');
+  if (HB.n > k) { HB.wait = true; history.go(k - HB.n); }
+}
+window.addEventListener('popstate', function (e) {
+  HB.n = (e.state && e.state.tq) || 0;
+  if (HB.wait) HB.wait = false; else if (layers() > HB.n) { if ($('#sheet').classList.contains('on')) closeSheet(); else closePlan(); }
+  backSync();
+});
+new MutationObserver(backSync).observe($('#plan'), { attributes: true, attributeFilter: ['class'] });
+new MutationObserver(backSync).observe($('#sheet'), { attributes: true, attributeFilter: ['class'] });
+backSync();
 
 /* ================= البداية: تفتح فورًا من آخر نسخة على الجهاز، ثم تتحدّث ================= */
 if (!TOKEN) viewLogin(); else { freshDay(); if (D) render(); if (Q.items.length) { ST.reAfter = true; flush(); if (!D || !navigator.onLine) reload(!D); } else reload(!D); }
